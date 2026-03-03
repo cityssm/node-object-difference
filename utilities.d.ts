@@ -2,7 +2,7 @@ import { type DifferenceType } from './types.js';
 /**
  * Get the unknown value type as a string
  * @param unknownValue - A value of unknown type
- * @returns The  unknown value type as a string
+ * @returns The unknown value type as a string
  */
 export declare function getTypeOfUnknown(unknownValue: unknown): 'array' | 'boolean' | 'date' | 'function' | 'null' | 'number' | 'object' | 'string' | 'symbol' | 'undefined';
 /**

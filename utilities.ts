@@ -12,7 +12,7 @@ import {
 /**
  * Get the unknown value type as a string
  * @param unknownValue - A value of unknown type
- * @returns The  unknown value type as a string
+ * @returns The unknown value type as a string
  */
 export function getTypeOfUnknown(
   unknownValue: unknown

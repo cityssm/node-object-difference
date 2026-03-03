@@ -4,7 +4,7 @@ import { VALUE_CREATED, VALUE_DELETED, VALUE_UPDATED } from './types.js';
 /**
  * Get the unknown value type as a string
  * @param unknownValue - A value of unknown type
- * @returns The  unknown value type as a string
+ * @returns The unknown value type as a string
  */
 export function getTypeOfUnknown(unknownValue) {
     if (unknownValue === null) {

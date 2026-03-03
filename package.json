@@ -2,24 +2,21 @@
   "name": "@cityssm/object-difference",
   "version": "1.0.4",
   "description": "Determine the deep difference between two JavaScript objects",
-  "type": "module",
-  "exports": {
-    ":": "./index.js"
-  },
-  "scripts": {
-    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --test \"./test/*.test.js\"",
-    "test": "node --test \"./test/*.test.js\""
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cityssm/node-object-difference.git"
-  },
   "keywords": [
     "javascript",
     "object",
     "difference",
     "deep"
   ],
+  "homepage": "https://github.com/cityssm/node-object-difference#readme",
+  "bugs": {
+    "url": "https://github.com/cityssm/node-object-difference/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cityssm/node-object-difference.git"
+  },
+  "license": "MIT",
   "author": "The Corporation of the City of Sault Ste. Marie",
   "contributors": [
     {
@@ -27,11 +24,22 @@
       "email": "yyk222@hotmail.com"
     }
   ],
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/cityssm/node-object-difference/issues"
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      ":": "./index.js"
+    }
   },
-  "homepage": "https://github.com/cityssm/node-object-difference#readme",
+  "files": [
+    "index.*",
+    "types.*",
+    "utilities.*"
+  ],
+  "scripts": {
+    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --test \"./test/*.test.ts\"",
+    "test": "node --test \"./test/*.test.ts\""
+  },
   "devDependencies": {
     "@types/node": "^25.3.3",
     "eslint-config-cityssm": "^38.3.2",

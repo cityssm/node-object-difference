@@ -24,26 +24,27 @@ function _getArrayDifference(
   a1: unknown[],
   a2: unknown[]
 ): Difference[] {
-  let diff: Difference[] = []
+  const diff: Difference[] = []
 
+  /*
   if (a1.length === a2.length) {
     for (let index = 0; index < a1.length; index += 1) {
       if (JSON.stringify(a1[index]) === JSON.stringify(a2[index])) {
         continue
       } else {
         for (const [index_, element] of a1.entries()) {
-          diff = [
-            ...diff,
+          diff.push(
             ..._getObjectDifference(
               _getFullPropertyName(parentName, propertyName),
               `[${index_}]`,
               element,
               a2[index_]
             )
-          ]
+          )
         }
       }
     }
+
     return diff
   }
 
@@ -54,8 +55,10 @@ function _getArrayDifference(
       from: `Array[${a1.length}]`,
       to: `Array[${a2.length}]`
     })
+
     return diff
   }
+  */
 
   function comparer(otherArray: unknown[]) {
     return function (current: unknown) {
@@ -72,27 +75,25 @@ function _getArrayDifference(
   const onlyInA2 = a2.filter(comparer(a1))
 
   for (const [index, element] of onlyInA1.entries()) {
-    diff = [
-      ...diff,
+    diff.push(
       ..._getObjectDifference(
         _getFullPropertyName(parentName, propertyName),
         `[${index}]`,
         element,
         undefined
       )
-    ]
+    )
   }
 
   for (const [index, element] of onlyInA2.entries()) {
-    diff = [
-      ...diff,
+    diff.push(
       ..._getObjectDifference(
         _getFullPropertyName(parentName, propertyName),
         `[${index}]`,
         undefined,
         element
       )
-    ]
+    )
   }
 
   return diff
@@ -123,42 +124,39 @@ function _getArrayDifferenceByKey(
   const onlyInA2 = a2.filter(comparer(a1))
 
   for (const element of onlyInA1) {
-    diff = [
-      ...diff,
+    diff.push(
       ..._getObjectDifference(
         _getFullPropertyName(parentName, propertyName),
         `[${keyProperty}=${element[keyProperty]}]`,
         element,
         undefined
       )
-    ]
+    )
   }
 
   for (const element of onlyInA2) {
-    diff = [
-      ...diff,
+    diff.push(
       ..._getObjectDifference(
         _getFullPropertyName(parentName, propertyName),
         `[${keyProperty}=${element[keyProperty]}]`,
         undefined,
         element
       )
-    ]
+    )
   }
 
   for (const element of a1) {
     const a2Item = a2.find((x) => x[keyProperty] === element[keyProperty])
 
     if (a2Item) {
-      diff = [
-        ...diff,
+      diff.push(
         ..._getObjectDifference(
           _getFullPropertyName(parentName, propertyName),
           `[${keyProperty}=${element[keyProperty]}]`,
           element,
           a2Item
         )
-      ]
+      )
     }
   }
 
@@ -173,7 +171,7 @@ function _getObjectDifference(
   valueTo: unknown,
   config: { ArrayKeyProperty?: string } = {}
 ): Difference[] {
-  let diff: Difference[] = []
+  const diff: Difference[] = []
 
   if (propertyName === '__ob__' || propertyName === '__proto__') {
     return diff
@@ -273,26 +271,25 @@ function _getObjectDifference(
         }
       }
 
-      diff = missKeyProperty
-        ? [
-            ...diff,
-            ..._getArrayDifference(parentName, propertyName, valueFrom, valueTo)
-          ]
-        : [
-            ...diff,
-            ..._getArrayDifferenceByKey(
-              parentName,
-              propertyName,
-              valueFrom,
-              valueTo,
-              config.ArrayKeyProperty
-            )
-          ]
+      if (missKeyProperty) {
+        diff.push(
+          ..._getArrayDifference(parentName, propertyName, valueFrom, valueTo)
+        )
+      } else {
+        diff.push(
+          ..._getArrayDifferenceByKey(
+            parentName,
+            propertyName,
+            valueFrom,
+            valueTo,
+            config.ArrayKeyProperty
+          )
+        )
+      }
     } else {
-      diff = [
-        ...diff,
+      diff.push(
         ..._getArrayDifference(parentName, propertyName, valueFrom, valueTo)
-      ]
+      )
     }
 
     return diff
@@ -300,15 +297,14 @@ function _getObjectDifference(
 
   if (isObject(valueFrom) && isObject(valueTo)) {
     for (const propertyKey of Object.getOwnPropertyNames(valueFrom)) {
-      diff = [
-        ...diff,
+      diff.push(
         ..._getObjectDifference(
           _getFullPropertyName(parentName, propertyName),
           propertyKey,
           valueFrom[propertyKey],
           valueTo[propertyKey]
         )
-      ]
+      )
     }
 
     for (const propertyKey of Object.getOwnPropertyNames(valueTo)) {
@@ -316,15 +312,14 @@ function _getObjectDifference(
         continue
       }
 
-      diff = [
-        ...diff,
+      diff.push(
         ..._getObjectDifference(
           _getFullPropertyName(parentName, propertyName),
           propertyKey,
           undefined,
           valueTo[propertyKey]
         )
-      ]
+      )
     }
   }
 
@@ -344,5 +339,7 @@ export function getObjectDifference(
   valueTo: unknown,
   config: { ArrayKeyProperty?: string } = {}
 ): Difference[] {
-  return _getObjectDifference('', '', valueFrom, valueTo)
+  const differences = _getObjectDifference('', '', valueFrom, valueTo)
+
+  return differences
 }
