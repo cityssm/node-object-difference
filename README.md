@@ -1,4 +1,5 @@
-# object-difference-js
+# Object Difference
+
 This library provide a function to get deep difference between two javascript objeccts. To make it easier to save differences to DB, the result is provided in a simple array.
 
 ## Example

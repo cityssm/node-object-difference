@@ -1,4 +1,6 @@
-MIT License
+# MIT License
+
+Copyright (c) 2026 The Corporation of the City of Sault Ste. Marie
 
 Copyright (c) 2019 yyk222
 

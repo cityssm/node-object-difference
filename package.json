@@ -1,19 +1,18 @@
 {
-  "name": "object-difference-js",
+  "name": "@cityssm/object-difference",
   "version": "1.0.4",
-  "description": "get deep difference between two JavaScript objects",
-  "main": "lib/object-difference-js.min.js",
+  "description": "Determine the deep difference between two JavaScript objects",
+  "type": "module",
+  "exports": {
+    ":": "./index.js"
+  },
   "scripts": {
-    "build": "webpack --env dev && webpack --env build && npm run test",
-    "dev": "webpack --progress --colors --watch --env dev",
-    "test": "mocha --require babel-register --colors ./test/*.spec.js",
-    "test:watch": "mocha --require babel-register --colors -w ./test/*.spec.js",
-    "test:cover": "cross-env NODE_ENV=test nyc mocha --require babel-register --colors test/*.js",
-    "repl": "node -i -e \"$(< ./lib/webpack-library-starter.js)\""
+    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --test \"./test/*.test.js\"",
+    "test": "node --test \"./test/*.test.js\""
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yyk222/object-difference-js.git"
+    "url": "git+https://github.com/cityssm/node-object-difference.git"
   },
   "keywords": [
     "javascript",
@@ -21,38 +20,21 @@
     "difference",
     "deep"
   ],
-  "author": "yyk222@hotmail.com",
+  "author": "The Corporation of the City of Sault Ste. Marie",
+  "contributors": [
+    {
+      "name": "yyk222",
+      "email": "yyk222@hotmail.com"
+    }
+  ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/yyk222/object-difference-js/issues"
+    "url": "https://github.com/cityssm/node-object-difference/issues"
   },
-  "homepage": "https://github.com/yyk222/object-difference-js#readme",
+  "homepage": "https://github.com/cityssm/node-object-difference#readme",
   "devDependencies": {
-    "@babel/cli": "^7.0.0-beta.51",
-    "@babel/core": "^7.0.0-beta.51",
-    "@babel/preset-env": "^7.0.0-beta.51",
-    "babel-eslint": "^8.0.3",
-    "babel-loader": "^8.0.0-beta.4",
-    "babel-plugin-add-module-exports": "^0.2.1",
-    "babel-plugin-istanbul": "^5.1.0",
-    "babel-preset-env": "^7.0.0-beta.3",
-    "babel-register": "^7.0.0-beta.3",
-    "chai": "^4.1.2",
-    "cross-env": "^5.2.0",
-    "eslint": "^5.0.1",
-    "eslint-loader": "^2.0.0",
-    "jsdom": "11.11.0",
-    "jsdom-global": "3.0.2",
-    "mocha": "^4.0.1",
-    "mocha-logger": "^1.0.6",
-    "nyc": "^13.1.0",
-    "uglifyjs-webpack-plugin": "^1.2.7",
-    "webpack": "^4.12.2",
-    "webpack-cli": "^3.2.3",
-    "yargs": "^10.0.3"
-  },
-  "nyc": {
-    "sourceMap": false,
-    "instrument": false
+    "@types/node": "^25.3.3",
+    "eslint-config-cityssm": "^38.3.2",
+    "prettier-config-cityssm": "^2.1.1"
   }
 }
