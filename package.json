@@ -1,12 +1,12 @@
 {
   "name": "@cityssm/object-difference",
-  "version": "1.0.4",
-  "description": "Determine the deep difference between two JavaScript objects",
+  "version": "0.1.0",
+  "description": "Determines the deep difference between two JavaScript objects",
   "keywords": [
     "javascript",
     "object",
     "difference",
-    "deep"
+    "deep-difference"
   ],
   "homepage": "https://github.com/cityssm/node-object-difference#readme",
   "bugs": {
@@ -27,9 +27,7 @@
   "sideEffects": false,
   "type": "module",
   "exports": {
-    ".": {
-      ":": "./index.js"
-    }
+    ".": "./index.js"
   },
   "files": [
     "index.*",

@@ -6,39 +6,6 @@ function _getFullPropertyName(parentName, propertyName) {
 }
 function _getArrayDifference(parentName, propertyName, a1, a2) {
     const diff = [];
-    /*
-    if (a1.length === a2.length) {
-      for (let index = 0; index < a1.length; index += 1) {
-        if (JSON.stringify(a1[index]) === JSON.stringify(a2[index])) {
-          continue
-        } else {
-          for (const [index_, element] of a1.entries()) {
-            diff.push(
-              ..._getObjectDifference(
-                _getFullPropertyName(parentName, propertyName),
-                `[${index_}]`,
-                element,
-                a2[index_]
-              )
-            )
-          }
-        }
-      }
-  
-      return diff
-    }
-  
-    if (a1.length > 30 || a2.length > 30) {
-      diff.push({
-        property: _getFullPropertyName(parentName, propertyName),
-        type: VALUE_UPDATED,
-        from: `Array[${a1.length}]`,
-        to: `Array[${a2.length}]`
-      })
-  
-      return diff
-    }
-    */
     function comparer(otherArray) {
         return function (current) {
             return (otherArray.filter((other) => JSON.stringify(other) === JSON.stringify(current)).length === 0);
@@ -56,7 +23,7 @@ function _getArrayDifference(parentName, propertyName, a1, a2) {
 }
 // eslint-disable-next-line @typescript-eslint/max-params
 function _getArrayDifferenceByKey(parentName, propertyName, a1, a2, keyProperty) {
-    let diff = [];
+    const diff = [];
     function comparer(otherArray) {
         return function (current) {
             return (otherArray.filter((other) => other[keyProperty] === current[keyProperty]).length === 0);
@@ -186,13 +153,12 @@ function _getObjectDifference(parentName, propertyName, valueFrom, valueTo, conf
 }
 /**
  * Get deep difference between two objects. An empty array will be returned for two same objects comparing.
- *
- * @export
- * @param {unknown} valueFrom value comparing on the left
- * @param {unknown} valueTo value comparing on the right
- * @returns {Difference[]} List of differences. An empty array will be returned for two same objects comparing.
+ * @param valueFrom value comparing on the left
+ * @param valueTo value comparing on the right
+ * @returns List of differences. An empty array will be returned for two same objects comparing.
  */
-export function getObjectDifference(valueFrom, valueTo, config = {}) {
+export default function getObjectDifference(valueFrom, valueTo) {
     const differences = _getObjectDifference('', '', valueFrom, valueTo);
     return differences;
 }
+export { NOT_COMPARABLE, VALUE_CREATED, VALUE_DELETED, VALUE_UPDATED } from './types.js';

@@ -1,7 +1,7 @@
 import assert from 'node:assert'
 import { describe, it } from 'node:test'
 
-import { getObjectDifference } from '../index.js'
+import getObjectDifference from '../index.js'
 
 await describe('getObjectDifference() basic types', async () => {
   await describe('numbers', async () => {

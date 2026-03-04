@@ -3,7 +3,7 @@
 import assert from 'node:assert'
 import { describe, it } from 'node:test'
 
-import { getObjectDifference } from '../index.js'
+import getObjectDifference from '../index.js'
 
 await describe('getObjectDifference() array types', async () => {
   await describe('arrays of simple values', async () => {
@@ -12,6 +12,14 @@ await describe('getObjectDifference() array types', async () => {
 
     await it('should compare the same arrays', () => {
       const result = getObjectDifference(array1, array1)
+
+      assert.strictEqual(result.length, 0, 'length of comparison results')
+
+      assert.deepStrictEqual(result, [])
+    })
+
+    await it('should compare arrays in different order', () => {
+      const result = getObjectDifference(array1, array1.toReversed())
 
       assert.strictEqual(result.length, 0, 'length of comparison results')
 
@@ -89,13 +97,15 @@ await describe('getObjectDifference() array types', async () => {
       assert.strictEqual(result.length, 0, 'length of comparison results')
     })
 
-    await it ('should compare null to array', () => {
+    await it('should compare null to array', () => {
+      // eslint-disable-next-line unicorn/no-null
       const result = getObjectDifference(null, array2)
 
       assert.ok(result.length > 0, 'length of comparison results')
     })
 
-    await it ('should compare array to null', () => {
+    await it('should compare array to null', () => {
+      // eslint-disable-next-line unicorn/no-null
       const result = getObjectDifference(array2, null)
 
       assert.ok(result.length > 0, 'length of comparison results')

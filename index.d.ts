@@ -1,12 +1,9 @@
 import { type Difference } from './types.js';
 /**
  * Get deep difference between two objects. An empty array will be returned for two same objects comparing.
- *
- * @export
- * @param {unknown} valueFrom value comparing on the left
- * @param {unknown} valueTo value comparing on the right
- * @returns {Difference[]} List of differences. An empty array will be returned for two same objects comparing.
+ * @param valueFrom value comparing on the left
+ * @param valueTo value comparing on the right
+ * @returns List of differences. An empty array will be returned for two same objects comparing.
  */
-export declare function getObjectDifference(valueFrom: unknown, valueTo: unknown, config?: {
-    ArrayKeyProperty?: string;
-}): Difference[];
+export default function getObjectDifference(valueFrom: unknown, valueTo: unknown): Difference[];
+export { type Difference, NOT_COMPARABLE, VALUE_CREATED, VALUE_DELETED, VALUE_UPDATED } from './types.js';

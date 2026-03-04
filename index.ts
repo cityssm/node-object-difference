@@ -26,40 +26,6 @@ function _getArrayDifference(
 ): Difference[] {
   const diff: Difference[] = []
 
-  /*
-  if (a1.length === a2.length) {
-    for (let index = 0; index < a1.length; index += 1) {
-      if (JSON.stringify(a1[index]) === JSON.stringify(a2[index])) {
-        continue
-      } else {
-        for (const [index_, element] of a1.entries()) {
-          diff.push(
-            ..._getObjectDifference(
-              _getFullPropertyName(parentName, propertyName),
-              `[${index_}]`,
-              element,
-              a2[index_]
-            )
-          )
-        }
-      }
-    }
-
-    return diff
-  }
-
-  if (a1.length > 30 || a2.length > 30) {
-    diff.push({
-      property: _getFullPropertyName(parentName, propertyName),
-      type: VALUE_UPDATED,
-      from: `Array[${a1.length}]`,
-      to: `Array[${a2.length}]`
-    })
-
-    return diff
-  }
-  */
-
   function comparer(otherArray: unknown[]) {
     return function (current: unknown) {
       return (
@@ -107,7 +73,7 @@ function _getArrayDifferenceByKey(
   a2: unknown[],
   keyProperty: string
 ): Difference[] {
-  let diff: Difference[] = []
+  const diff: Difference[] = []
 
   function comparer(otherArray: unknown[]) {
     return function (current: unknown) {
@@ -328,18 +294,23 @@ function _getObjectDifference(
 
 /**
  * Get deep difference between two objects. An empty array will be returned for two same objects comparing.
- *
- * @export
- * @param {unknown} valueFrom value comparing on the left
- * @param {unknown} valueTo value comparing on the right
- * @returns {Difference[]} List of differences. An empty array will be returned for two same objects comparing.
+ * @param valueFrom value comparing on the left
+ * @param valueTo value comparing on the right
+ * @returns List of differences. An empty array will be returned for two same objects comparing.
  */
-export function getObjectDifference(
+export default function getObjectDifference(
   valueFrom: unknown,
-  valueTo: unknown,
-  config: { ArrayKeyProperty?: string } = {}
+  valueTo: unknown
 ): Difference[] {
   const differences = _getObjectDifference('', '', valueFrom, valueTo)
 
   return differences
 }
+
+export {
+  type Difference,
+  NOT_COMPARABLE,
+  VALUE_CREATED,
+  VALUE_DELETED,
+  VALUE_UPDATED
+} from './types.js'

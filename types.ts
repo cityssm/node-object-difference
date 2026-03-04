@@ -1,15 +1,15 @@
-export const VALUE_CREATED = 'created',
-  VALUE_UPDATED = 'updated',
-  VALUE_DELETED = 'deleted',
-  NOT_COMPARABLE = 'NA'
+export const VALUE_CREATED = 'created'
+export const VALUE_UPDATED = 'updated'
+export const VALUE_DELETED = 'deleted'
+export const NOT_COMPARABLE = 'NA'
 
 export type DifferenceType =
-  | typeof VALUE_CREATED
-  | typeof VALUE_UPDATED
-  | typeof VALUE_DELETED
   | typeof NOT_COMPARABLE
+  | typeof VALUE_CREATED
+  | typeof VALUE_DELETED
+  | typeof VALUE_UPDATED
 
-export type Difference = {
+export interface Difference {
   property: string
   type: DifferenceType
 

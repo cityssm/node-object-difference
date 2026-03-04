@@ -1,107 +1,90 @@
 # Object Difference
 
-This library provide a function to get deep difference between two javascript objeccts. To make it easier to save differences to DB, the result is provided in a simple array.
+This library provide a function to get deep difference between two javascript objects.
 
-## Example
-before and after user made some change to a student's record:
-```js
-foo = {
-      id: 12389,
-      name: "mike",
-      birthday: new Date("2016/08/16"),
-      address: {
-        zipCode: 800123,
-        line: "Raod A, ar",
-        city: ""
-      }
-    }
-bar = {
-      id: 12389,
-      name: "Mike Grant",
-      birthday: new Date("2016/08/16"),
-      address: {
-        zipCode: 800123,
-        line: "Raod A, MM district",
-        city: "Shenzhen"
-      }
+It's main focus is to highlight differences between two objects,
+before and after saving to a database, to administer a database change log.
+
+This project is a fork of
+[yyk222/object-difference-js](https://github.com/yyk222/object-difference-js).
+This version changes the project in a few ways for the City's use case.
+
+- Converts the project to Typescript.
+- Updates the code with more current Javascript functionality.
+- Simplifies the comparisons for our use case.
+
+## Installation
+
+```bash
+npm install @cityssm/object-difference
+```
+
+## Usage
+
+```javascript
+import getObjectDifference from '@cityssm/object-difference'
+
+const personBefore = {
+  firstName: 'John',
+  age: 30,
+  gender: 'm',
+  address: {
+    city: 'New York',
+    country: 'USA'
+  }
 }
-```
-function ObjectDifference("", foo, bar) will return the difference in array:
-```js
-[
+
+const personAfter = {
+  firstName: 'John',
+  lastName: 'Doe',
+  age: 31,
+  address: {
+    city: 'Los Angeles',
+    country: 'USA'
+  }
+}
+
+const differences = getObjectDifference(personBefore, personAfter)
+
+console.log(differences)
+
+/*
+  [
+    { property: 'age', type: 'updated', from: 30, to: 31 },
+    { property: 'gender', type: 'deleted', from: 'm', to: undefined },
     {
-      property: "name",
-      type: "updated",
-      from: "mike",
-      to: "Mike Grant"
+      property: 'address.city',
+      type: 'updated',
+      from: 'New York',
+      to: 'Los Angeles'
     },
-    {
-      property: "address.line",
-      type: "updated",
-      from: "Raod A, ar",
-      to: "Raod A, MM district"
-    },
-    {
-      property: "address.city",
-      type: "created",
-      from: "",
-      to: "Shenzhen"
-    }
+    { property: 'lastName', type: 'created', from: undefined, to: 'Doe' }
   ]
+ */
 ```
-property names are chained by "." between levels. 
-type could have 4 values: "updated", "created", "deleted" or "NA". Since the main purpose is to compare between two data objects, it make no sense to compare between function to a value or between two function, this case is marked by type NA.
-from and to value are always the string converted from the "value", e.g.
-* boolean, number and string value is converted by .toString()
-* Date object is converted by .toUTCString()
-* null, undefined, symbol, function is convert to string "null", "undefined", "symbol", "function"
 
-## Getting Started
+Property names are chained by "." between levels.
+Type can have 4 values:
 
-Install it:
-```
-npm install object-difference-js
-```
-In ES6 code, import the function:
-```js
-import { ObjectDifference } from 'object-difference-ks'
-```
-To load as a UMD module:
-```js
-var ObjectDifference = require("../lib/object-difference-js.min.js").ObjectDifference;
-```
-Load from js directly in browser, it will be registered as a global varaible:
-```html
-<script type="text/javascript" src="../lib/object-difference-js.min.js"></script>
-<script type="text/javascript">
-  var result = window.ObjDiff.ObjectDifference("", foo, bar);
-</script>
-```
-call the function to get difference between any two objects:
-```js
-let foo = {...},
-    bar = {...};
-let rootName = "";
-let result = ObjectDifference(rootName, foo, bar);  
-//result should be the array as in above example.
-```
-If there is no difference between the two object, the array will be empty, result.length === 0 ;
+- **updated** - Property is present in both objects, but changed.
+- **created** - Property is blank in the first object, and present in the second.
+- **deleted** - Property is present in the first object, and blank in the second.
+- **NA** - Properties cannot be compared (i.e. functions)
 
-To run an wide range of test and see some test comparison, please clone the project;
-```
-npm run build
-```
-will build the lid and run test.                                                                                                                                                              
-```
-npm run test
-```
-will run the test only.
-## Comparison rules
-the comparison is mainly from a database data perspective, so we have following rules:
-* between basic value types, the comparison is not strict, i.e. check by left == right.
-* initial value for different types are considered as same, i.e. "", undefined, null, {}, [] are all "same" blank values.
-* between two Date objects, it is checked by .getTime() value, and we think a Date object is always differenct to value in other types. For example, New Date("2018/12/1") is differnet to "2018/12/1".
-* Comparison between arrays are checked deeply, but while the order of element is not checked. 
-    * [{a:1, b2:},{a:3, b:4}] is different to [{a:2, b:2}, {a:3, b:4}]
-    * [{a:1, b2:},{a:3, b:4}] has no difference to [{a:3, b:4},{a:1, b:2}]
-* For a performance reason: if array on left or array on right has different length and any one of them is longer than 30, the deep conparison will be ignored and only record array length difference.
+## Comparison Rules
+
+First types are checked. Unlike the project this is based off,
+strings and numbers are **not** considered the same, and a change in type will be flagged
+as a difference.
+
+Next, simple values are compared (i.e. boolean, number, and string).
+
+Next, Date objects are compared using the `getTime()` function.
+
+Finally, arrays are compared. Order does not matter, just the elements.
+
+## Related Project
+
+[**Sunrise CMS**](https://github.com/cityssm/sunrise-cms)<br />
+A completely free, open source, web-based application to assist cemetery managers
+with managing their cemetery records.

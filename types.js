@@ -1,1 +1,4 @@
-export const VALUE_CREATED = 'created', VALUE_UPDATED = 'updated', VALUE_DELETED = 'deleted', NOT_COMPARABLE = 'NA';
+export const VALUE_CREATED = 'created';
+export const VALUE_UPDATED = 'updated';
+export const VALUE_DELETED = 'deleted';
+export const NOT_COMPARABLE = 'NA';
