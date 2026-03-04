@@ -6,7 +6,9 @@
     "javascript",
     "object",
     "difference",
-    "deep-difference"
+    "deep-difference",
+    "object-diff",
+    "object-comparison"
   ],
   "homepage": "https://github.com/cityssm/node-object-difference#readme",
   "bugs": {
