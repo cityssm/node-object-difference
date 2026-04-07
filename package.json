@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.3.3",
-    "eslint-config-cityssm": "^38.3.2",
+    "eslint-config-cityssm": "^39.0.0",
     "prettier-config-cityssm": "^2.1.1"
   }
 }
