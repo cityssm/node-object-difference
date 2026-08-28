@@ -26,7 +26,10 @@ function _getArrayDifferenceByKey(parentName, propertyName, a1, a2, keyProperty)
     const diff = [];
     function comparer(otherArray) {
         return function (current) {
-            return (otherArray.filter((other) => other[keyProperty] === current[keyProperty]).length === 0);
+            if (!isObject(current)) {
+                return true;
+            }
+            return (otherArray.filter((other) => isObject(other) && other[keyProperty] === current[keyProperty]).length === 0);
         };
     }
     const onlyInA1 = a1.filter(comparer(a2));
@@ -153,8 +156,8 @@ function _getObjectDifference(parentName, propertyName, valueFrom, valueTo, conf
 }
 /**
  * Get deep difference between two objects. An empty array will be returned for two same objects comparing.
- * @param valueFrom value comparing on the left
- * @param valueTo value comparing on the right
+ * @param valueFrom - value comparing on the left
+ * @param valueTo - value comparing on the right
  * @returns List of differences. An empty array will be returned for two same objects comparing.
  */
 export default function getObjectDifference(valueFrom, valueTo) {

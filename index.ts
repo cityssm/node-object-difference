@@ -77,9 +77,14 @@ function _getArrayDifferenceByKey(
 
   function comparer(otherArray: unknown[]) {
     return function (current: unknown) {
+      if (!isObject(current)) {
+        return true
+      }
+
       return (
         otherArray.filter(
-          (other) => other[keyProperty] === current[keyProperty]
+          (other) =>
+            isObject(other) && other[keyProperty] === current[keyProperty]
         ).length === 0
       )
     }
@@ -156,6 +161,7 @@ function _getObjectDifference(
     diff.push({
       property: _getFullPropertyName(parentName, propertyName),
       type: differenceType,
+
       from: valueFrom,
       to: valueTo
     })
@@ -177,6 +183,7 @@ function _getObjectDifference(
     diff.push({
       property: _getFullPropertyName(parentName, propertyName),
       type: differenceType,
+
       from: valueFrom,
       to: valueTo
     })
@@ -192,6 +199,7 @@ function _getObjectDifference(
     diff.push({
       property: _getFullPropertyName(parentName, propertyName),
       type: VALUE_UPDATED,
+
       from: valueFrom,
       to: valueTo
     })
@@ -203,6 +211,7 @@ function _getObjectDifference(
     diff.push({
       property: _getFullPropertyName(parentName, propertyName),
       type: NOT_COMPARABLE,
+
       from: valueFrom,
       to: valueTo
     })
@@ -214,6 +223,7 @@ function _getObjectDifference(
     diff.push({
       property: _getFullPropertyName(parentName, propertyName),
       type: VALUE_UPDATED,
+
       from: valueFrom,
       to: valueTo
     })
@@ -294,8 +304,8 @@ function _getObjectDifference(
 
 /**
  * Get deep difference between two objects. An empty array will be returned for two same objects comparing.
- * @param valueFrom value comparing on the left
- * @param valueTo value comparing on the right
+ * @param valueFrom - value comparing on the left
+ * @param valueTo - value comparing on the right
  * @returns List of differences. An empty array will be returned for two same objects comparing.
  */
 export default function getObjectDifference(
